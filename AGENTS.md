@@ -36,6 +36,11 @@ pnpm format:fix
 
 ## Conventions
 
+- Organization-wide conventions for documentation (README structure, the
+  ecosystem table), branding, tooling, CI, and dependency security are in
+  [soundor/.github](https://github.com/soundor/.github) (`standards/`,
+  `templates/`, `BRANDING.md`). Follow them; this file adds what only this
+  repository has.
 - `apps/plugin/src/` is organized by module, a folder per part of the UI:
   `app/` (the editor, header, footer, logo), `echo-map/`, `controls/`,
   `presets/`, `help/`, and `ui/` for building blocks they share. One
@@ -50,8 +55,7 @@ pnpm format:fix
   `apps/plugin/CHANGELOG.md` from the commits touching `apps/plugin`. Never
   edit its `version` or CHANGELOG.md by hand, and
   never merge the release PR without the user.
-- Versioning is judged by saved sessions and presets (README, "Versions and
-  releases"): a parameter's ID, range or meaning, or the state's shape,
+- Versioning is judged by saved sessions and presets (`RELEASING.md`): a parameter's ID, range or meaning, or the state's shape,
   changing without a migration is breaking. `plugin.id` never changes.
 - Built plugins are released only by `.github/workflows/release.yml`.
 - CI validates the release VST3 with pluginval (`.github/actions/pluginval`:

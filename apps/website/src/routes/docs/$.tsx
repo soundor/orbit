@@ -21,11 +21,15 @@ export const Route = createFileRoute('/docs/$')({
     if (!page) throw notFound();
     return {
       slugs,
+      markdownUrl: `${page.url}.md`,
       title: page.data.title,
       description: page.data.description,
     };
   },
   head: ({ loaderData }) => ({
+    links: loaderData && [
+      { rel: 'alternate', type: 'text/markdown', href: loaderData.markdownUrl },
+    ],
     meta: loaderData && [
       { title: `${loaderData.title} | Soundor Orbit` },
       { name: 'description', content: loaderData.description },

@@ -63,6 +63,7 @@ test('the guide opens, and Escape closes it', async ({ page }) => {
 });
 
 test('the settings come back after a reload', async ({ page }) => {
+  await page.getByRole('button', { name: 'Next preset' }).click();
   const mix = page.getByRole('slider', { name: 'Mix' });
   await mix.click();
   await page.keyboard.press('End');
@@ -79,8 +80,10 @@ test('the settings come back after a reload', async ({ page }) => {
     'aria-pressed',
     'true',
   );
+  await expect(page.getByRole('main').getByText('Warm magnetic')).toBeVisible();
+  await expect(page.getByText('PRESET / 02 *')).toBeVisible();
   await expect(
-    page.getByText('Custom settings. Choose a preset to start again.'),
+    page.getByText('Short, dark repeats with a little tape drift.'),
   ).toBeVisible();
 });
 

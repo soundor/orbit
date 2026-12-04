@@ -42,7 +42,7 @@ export async function saved(
   const text = await page.evaluate(
     () =>
       new Promise<unknown>((resolve, reject) => {
-        const request = indexedDB.open('soundor/dev.soundor.orbit', 1);
+        const request = indexedDB.open('soundor/dev.soundor.orbit');
         request.onerror = () => reject(request.error);
         request.onsuccess = () => {
           const get = request.result

@@ -3,6 +3,7 @@ import {
   screen,
   userEvent,
   testParameters,
+  testState,
   waitFor,
 } from '@soundor/testing-library/react';
 import { history } from 'soundor:history';
@@ -37,8 +38,10 @@ test('preset loading is one undoable edit including Hold, selection and descript
   await user.click(screen.getByRole('button', { name: 'Next preset' }));
   expect(history.undoLabel()).toBe('Load Warm magnetic');
   expect(presets.getSnapshot()).toEqual({
-    factoryId: 'warm-magnetic',
+    selected: { source: 'factory', id: 'warm-magnetic' },
+    name: 'Warm magnetic',
     modified: false,
+    missing: false,
   });
   expect(state.presetDescription.get()).toBe(
     'Short, dark repeats with a little tape drift.',
@@ -66,7 +69,7 @@ test('preset loading is one undoable edit including Hold, selection and descript
 
 test('external preset selection drives navigation and survives remounting the editor', async () => {
   const app = await render(<App />);
-  presets.factory.load('drifting-space');
+  presets.load({ source: 'factory', id: 'drifting-space' });
   await waitFor(() => expect(screen.getByText('Drifting space')).toBeDefined());
   expect(screen.getByText('Long, moving tails fill the gaps.')).toBeDefined();
   testParameters.set('mix', 0.2);
@@ -75,14 +78,53 @@ test('external preset selection drives navigation and survives remounting the ed
   const user = userEvent.setup();
   await user.click(screen.getByRole('button', { name: 'Next preset' }));
   expect(presets.getSnapshot()).toEqual({
-    factoryId: 'close-conversation',
+    selected: { source: 'factory', id: 'close-conversation' },
+    name: 'Close conversation',
     modified: false,
+    missing: false,
   });
   await app.unmount();
   await render(<App />);
   expect(screen.getByText('Close conversation')).toBeDefined();
   expect(
     screen.getByText('A tight, wide double instead of a long tail.'),
+  ).toBeDefined();
+});
+
+test('a pre-0.22 project restores its parameters, description and matching factory preset', async () => {
+  const report = testState.restore({
+    version: 1,
+    parameters: {
+      time1: 0.38,
+      time2: 0.76,
+      time3: 1.14,
+      level1: 0.9,
+      level2: 0.3,
+      level3: 0.12,
+      feedback: 0.32,
+      tone: 0.28,
+      motion: 0.65,
+      spread: 0.3,
+      mix: 0.6,
+      sync: false,
+      hold: false,
+      bypass: false,
+    },
+    state: {
+      presetDescription: 'Short, dark repeats with a little tape drift.',
+    },
+  });
+  expect(report).toMatchObject({
+    savedVersion: 1,
+    currentVersion: 1,
+    ignored: [],
+  });
+  await render(<App />);
+  expect(parameters.time1.get()).toBe(Math.fround(0.38));
+  expect(parameters.sync.get()).toBe(false);
+  expect(screen.getByText('Warm magnetic')).toBeDefined();
+  expect(
+    screen.getByText('Short, dark repeats with a little tape drift.'),
   ).toBeDefined();
 });
 

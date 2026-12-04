@@ -10,13 +10,20 @@ import { PresetArrow } from './preset-arrow';
  */
 export function PresetPicker() {
   const theme = useTheme();
-  const catalog = presets.factory.list();
+  const catalog = presets
+    .list()
+    .filter((entry) => entry.ref.source === 'factory');
   const selection = usePresetSelection(presets);
-  const index = catalog.findIndex((entry) => entry.id === selection.factoryId);
+  const index = catalog.findIndex(
+    (entry) =>
+      selection.selected?.source === 'factory' &&
+      entry.ref.id === selection.selected.id,
+  );
   const selected = catalog[index];
   const load = (next: number) => {
     const count = catalog.length;
-    presets.factory.load(catalog[(next + count) % count]!.id, {
+    if (count === 0) return;
+    presets.load(catalog[(next + count) % count]!.ref, {
       history: true,
     });
   };

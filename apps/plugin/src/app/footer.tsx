@@ -17,11 +17,11 @@ import { HelpGuide } from '../help/help-guide';
 export function Footer({ bpm }: { bpm: number }) {
   const theme = useTheme();
   const bypass = useParameter(parameters.bypass);
-  const { factoryId } = usePresetSelection(presets);
+  const { selected, missing } = usePresetSelection(presets);
   const description = useStateValue(state.presetDescription);
   const status = bypass
     ? 'Bypassed · original audio'
-    : factoryId !== null
+    : selected?.source === 'factory' && !missing
       ? description
       : 'Custom settings. Choose a preset to start again.';
 

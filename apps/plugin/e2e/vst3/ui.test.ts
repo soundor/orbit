@@ -3,14 +3,6 @@ import { expect, test } from 'vitest';
 
 type Plugin = Awaited<ReturnType<typeof launchPlugin>>;
 
-/** What a knob or an echo handle says it is set to, as a screen reader hears. */
-const shown = (plugin: Plugin, name: string) => async () => {
-  const { value } = await plugin
-    .getByRole('adjustable', { name })
-    .getAccessibility();
-  return (value as { text?: string } | undefined)?.text;
-};
-
 const normalized = (plugin: Plugin, title: string) => async () =>
   (await plugin.parameter(title).get()).normalized;
 
@@ -23,18 +15,17 @@ test('Hold reaches the processor and shows it is held', async () => {
 
   await expect(hold).toBeChecked();
   await expect(plugin.getByText('Release to let sound in')).toBeVisible();
-  await expect.poll(normalized(plugin, 'Hold')).toBe(1);
+  await expect(plugin.parameter('Hold')).toHaveNormalizedValue(1);
 });
 
 test('dragging a knob up raises its parameter', async () => {
   const plugin = await launchPlugin();
 
   // 160 pixels are the knob's whole range.
-  await plugin
-    .getByRole('adjustable', { name: 'Feedback' })
-    .drag({ deltaY: -40 });
+  const feedback = plugin.getByRole('adjustable', { name: 'Feedback' });
+  await feedback.drag({ deltaY: -40 });
 
-  await expect.poll(shown(plugin, 'Feedback')).toBe('71%');
+  await expect(feedback).toHaveValueText('71%');
   expect(await normalized(plugin, 'Feedback')()).toBeCloseTo(
     0.48 / 0.92 + 0.25,
   );
@@ -46,9 +37,9 @@ test('a knob takes the keyboard, and Home restores its default', async () => {
 
   await mix.press('ArrowUp');
   await expect(mix).toHaveFocus();
-  await expect.poll(shown(plugin, 'Mix')).toBe('61%');
+  await expect(mix).toHaveValueText('61%');
   await mix.press('Home');
-  await expect.poll(shown(plugin, 'Mix')).toBe('60%');
+  await expect(mix).toHaveValueText('60%');
 });
 
 test('dragging an echo changes its time and its level', async () => {
@@ -70,7 +61,9 @@ test('automation from the host moves the knob', async () => {
 
   await plugin.parameter('Mix').set(0.25);
 
-  await expect.poll(shown(plugin, 'Mix')).toBe('25%');
+  await expect(plugin.getByRole('adjustable', { name: 'Mix' })).toHaveValueText(
+    '25%',
+  );
 });
 
 test('a preset sets the parameters the processor reads', async () => {
@@ -81,8 +74,8 @@ test('a preset sets the parameters the processor reads', async () => {
 
   await expect(plugin.getByText('Warm magnetic')).toBeVisible();
   await expect(plugin.getByText('FREE')).toBeVisible();
-  await expect.poll(normalized(plugin, 'Hold')).toBe(0);
-  expect(await normalized(plugin, 'Tempo sync')()).toBe(0);
+  await expect(plugin.parameter('Hold')).toHaveNormalizedValue(0);
+  await expect(plugin.parameter('Tempo sync')).toHaveNormalizedValue(0);
   expect(await normalized(plugin, 'Echo 1 time')()).toBeCloseTo(
     (0.38 - 0.125) / 2.875,
   );
@@ -95,14 +88,14 @@ test('Original lets the input through, and the delay keeps running', async () =>
   await original.click();
   await expect(original).toBeChecked();
   await expect(plugin.getByText('Bypassed · original audio')).toBeVisible();
-  await expect.poll(normalized(plugin, 'Bypass')).toBe(1);
+  await expect(plugin.parameter('Bypass')).toHaveNormalizedValue(1);
 
   const input = noise({ seconds: 0.5, amplitude: 0.5, seed: 1 });
   const dry = await plugin.host.process({ inputs: [[input, input]] });
   expect(dry.outputs[0]![0]).toBeCloseToAudio(input);
 
   await plugin.getByRole('radio', { name: 'Orbit' }).click();
-  await expect.poll(normalized(plugin, 'Bypass')).toBe(0);
+  await expect(plugin.parameter('Bypass')).toHaveNormalizedValue(0);
 
   // Nothing comes in now: this is what went in while it was bypassed.
   const echoes = await plugin.host.process({ frames: 48_000 });
@@ -133,14 +126,17 @@ test('a saved session comes back in the UI of a new instance', async () => {
   const first = await launchPlugin();
   await first.getByRole('togglebutton', { name: 'Hold' }).click();
   await first.parameter('Mix').set(0.25);
-  await expect.poll(shown(first, 'Mix')).toBe('25%');
+  await expect(first.getByRole('adjustable', { name: 'Mix' })).toHaveValueText(
+    '25%',
+  );
   const state = await first.host.getState();
 
   const second = await launchPlugin();
-  await expect.poll(shown(second, 'Mix')).toBe('60%');
+  const mix = second.getByRole('adjustable', { name: 'Mix' });
+  await expect(mix).toHaveValueText('60%');
   await second.host.setState(state);
 
-  await expect.poll(shown(second, 'Mix')).toBe('25%');
+  await expect(mix).toHaveValueText('25%');
   await expect(
     second.getByRole('togglebutton', { name: 'Hold' }),
   ).toBeChecked();

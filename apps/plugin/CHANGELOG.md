@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4](https://github.com/soundor/orbit/compare/v0.1.3...v0.1.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** upgrade Orbit to Soundor 0.22 ([c1bcf83](https://github.com/soundor/orbit/commit/c1bcf837765fcb867634fcae315b2fd515961a01))
+* **deps:** use Soundor 0.22-compatible components and icons ([fedfbeb](https://github.com/soundor/orbit/commit/fedfbebcd7a585492d4561e2a4bda381f21ea2bf))
+
 ## [0.1.3](https://github.com/soundor/orbit/compare/v0.1.2...v0.1.3) (2026-11-28)
 
 

@@ -6,7 +6,7 @@ engineStrict: true
 minimumReleaseAge: 2880
 # Orbit targets these Soundor releases and trusts them from publishing day.
 minimumReleaseAgeExclude:
-  - '@soundor/components@0.7.0'
+  - '@soundor/components@0.8.0'
   - '@soundor/config@0.22.0'
   - '@soundor/core@0.22.0'
   - '@soundor/devtools-client@0.22.0'
@@ -16,7 +16,7 @@ minimumReleaseAgeExclude:
   - '@soundor/engine@0.13.1'
   - '@soundor/environment@0.22.0'
   - '@soundor/expression@0.22.0'
-  - '@soundor/icons@0.3.0'
+  - '@soundor/icons@0.4.0'
   - '@soundor/react@0.22.0'
   - '@soundor/runtime-sdk@0.22.0'
   - '@soundor/test-runtime@0.22.0'
@@ -35,10 +35,5 @@ minimumReleaseAgeExclude:
   - swiper@14.5.0
 autoInstallPeers: false
 strictPeerDependencies: true
-# These releases still declare 0.21 peers; Orbit exercises them on 0.22.
-peerDependencyRules:
-  allowedVersions:
-    '@soundor/components@0.7.0>@soundor/react': '0.22.0'
-    '@soundor/icons@0.3.0>@soundor/react': '0.22.0'
 allowBuilds:
   esbuild: false

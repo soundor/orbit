@@ -179,11 +179,11 @@ importers:
   apps/plugin:
     dependencies:
       '@soundor/components':
-        specifier: 0.7.0
-        version: 0.7.0(@soundor/react@0.22.0(react@19.3.1))(react@19.3.1)
+        specifier: 0.8.0
+        version: 0.8.0(@soundor/react@0.22.0(react@19.3.1))(react@19.3.1)
       '@soundor/icons':
-        specifier: 0.3.0
-        version: 0.3.0(@soundor/react@0.22.0(react@19.3.1))(react@19.3.1)
+        specifier: 0.4.0
+        version: 0.4.0(@soundor/react@0.22.0(react@19.3.1))(react@19.3.1)
       '@soundor/react':
         specifier: 0.22.0
         version: 0.22.0(react@19.3.1)
@@ -1413,10 +1413,10 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@soundor/components@0.7.0':
-    resolution: {integrity: sha512-7fbj0JCWXu7cL2DL0QxB6ydxR2Q15Uh9FuUCIQgFX3acr0KyGrGMIPv/URph4lhLJ+HdeX9bBBlshvVWw/Ahdw==}
+  '@soundor/components@0.8.0':
+    resolution: {integrity: sha512-zIOmG6O0RJ2OBTV5oBQAe+ezT4fZ3ArQYb57/mG9n7Jr0jpE6jU/HnbbD1s33Hg/MmASlrw0WgIvfOhvbjj9Kw==}
     peerDependencies:
-      '@soundor/react': ^0.21.1
+      '@soundor/react': ^0.22.0
       react: ^19.3.0
 
   '@soundor/config@0.22.0':
@@ -1452,10 +1452,10 @@ packages:
   '@soundor/expression@0.22.0':
     resolution: {integrity: sha512-g09/DNKp9SOUeEcGv6PWJmxYYze+c+c04noQxsVyT4so/rLXyohoPcrdQb40/Fq87PmNw8L23UHWzC2e5eugLQ==}
 
-  '@soundor/icons@0.3.0':
-    resolution: {integrity: sha512-7SS7OFsKNWe1Qzy0nSlwC1czWmZY7qKWsMkznHpZOx7571Lii+cveJtrDlYKgN6Q56Vaf/0KhV0gPHkJ3Xu2kg==}
+  '@soundor/icons@0.4.0':
+    resolution: {integrity: sha512-qoB7QEDDndXSPwo+HwNSDOzkjDS+l8oSQT+izNmP2qms6paB+ZfIHVSOaKdWVG3os+BDrKZGSG7W+EYQfdGmlg==}
     peerDependencies:
-      '@soundor/react': ^0.21.0
+      '@soundor/react': ^0.22.0
       react: ^19.3.0
     peerDependenciesMeta:
       '@soundor/react':
@@ -4588,7 +4588,7 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@soundor/components@0.7.0(@soundor/react@0.22.0(react@19.3.1))(react@19.3.1)':
+  '@soundor/components@0.8.0(@soundor/react@0.22.0(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@soundor/react': 0.22.0(react@19.3.1)
       react: 19.3.1
@@ -4643,7 +4643,7 @@ snapshots:
 
   '@soundor/expression@0.22.0': {}
 
-  '@soundor/icons@0.3.0(@soundor/react@0.22.0(react@19.3.1))(react@19.3.1)':
+  '@soundor/icons@0.4.0(@soundor/react@0.22.0(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
     optionalDependencies:

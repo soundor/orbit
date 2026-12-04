@@ -174,5 +174,5 @@ test('a saved session restores what the processor plays', async () => {
   await second.setState(state);
 
   expect((await second.parameter('Mix').get()).normalized).toBeCloseTo(0.25);
-  expect((await second.parameter('Hold').get()).normalized).toBe(1);
+  await expect(second.parameter('Hold')).toHaveNormalizedValue(1);
 });

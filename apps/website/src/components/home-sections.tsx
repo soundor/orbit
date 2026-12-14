@@ -146,7 +146,7 @@ export function Questions() {
           Yes, with Node and Rust.{' '}
           <Link
             className="underline"
-            to="/docs/$"
+            to="/docs/$/"
             params={{ _splat: 'building' }}
           >
             Build from source
@@ -382,7 +382,7 @@ export function TryIt() {
             sign-up.
           </p>
           <Link
-            to="/demo"
+            to="/demo/"
             className={buttonVariants({
               variant: 'primary',
               className: 'mt-6 gap-2 px-5 py-3 text-base',

@@ -23,6 +23,8 @@ export const Route = createRootRoute({
         content:
           'Soundor Orbit is a free three-voice stereo delay for Linux and Windows. Try it in your browser, then download the VST3.',
       },
+      { property: 'og:site_name', content: 'Soundor Orbit' },
+      { property: 'og:type', content: 'website' },
       { property: 'og:title', content: 'Soundor Orbit' },
       {
         property: 'og:image',

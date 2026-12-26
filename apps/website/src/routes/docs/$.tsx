@@ -15,6 +15,7 @@ import { type ComponentProps, use } from 'react';
 import { getMDXComponents } from '../../components/mdx';
 import { PageLegal } from '../../components/site-footer';
 import { demoLink, layoutOptions } from '../../layout-options';
+import { pageMeta } from '../../page-meta';
 import { docs, source } from '../../source';
 
 // Frontmatter and the page tree are only on the server (fumadocs-mdx 16
@@ -46,14 +47,17 @@ export const Route = createFileRoute('/docs/$')({
     await docs.client().getPage(data.path)?.preload();
     return data;
   },
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, params }) => ({
     links: loaderData && [
       { rel: 'alternate', type: 'text/markdown', href: loaderData.markdownUrl },
     ],
-    meta: loaderData && [
-      { title: `${loaderData.title} | Soundor Orbit` },
-      { name: 'description', content: loaderData.description },
-    ],
+    meta:
+      loaderData &&
+      pageMeta(
+        `/docs/${params._splat ?? ''}`,
+        `${loaderData.title} | Soundor Orbit`,
+        loaderData.description,
+      ),
   }),
   component: Documentation,
 });

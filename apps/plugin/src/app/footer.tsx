@@ -23,7 +23,9 @@ export function Footer({ bpm }: { bpm: number }) {
     ? 'Bypassed · original audio'
     : selected?.source === 'factory' && !missing
       ? description
-      : 'Custom settings. Choose a preset to start again.';
+      : selected?.source === 'user' && !missing
+        ? 'User preset'
+        : 'Custom settings. Choose a preset to start again.';
 
   return (
     <View

@@ -93,6 +93,12 @@ export default defineSoundorConfig({
     },
   ],
   schema: {
+    parameterGroups: {
+      global: { label: 'Global' },
+      echo1: { label: 'Echo 1' },
+      echo2: { label: 'Echo 2' },
+      echo3: { label: 'Echo 3' },
+    },
     parameters: {
       time1: {
         type: 'float32',
@@ -100,6 +106,7 @@ export default defineSoundorConfig({
         min: 0.125,
         max: 3,
         default: 0.75,
+        group: 'echo1',
       },
       time2: {
         type: 'float32',
@@ -107,6 +114,7 @@ export default defineSoundorConfig({
         min: 0.125,
         max: 3,
         default: 1.5,
+        group: 'echo2',
       },
       time3: {
         type: 'float32',
@@ -114,6 +122,7 @@ export default defineSoundorConfig({
         min: 0.125,
         max: 3,
         default: 2.25,
+        group: 'echo3',
       },
       level1: {
         type: 'float32',
@@ -121,6 +130,7 @@ export default defineSoundorConfig({
         min: 0,
         max: 1,
         default: 0.8,
+        group: 'echo1',
       },
       level2: {
         type: 'float32',
@@ -128,6 +138,7 @@ export default defineSoundorConfig({
         min: 0,
         max: 1,
         default: 0.55,
+        group: 'echo2',
       },
       level3: {
         type: 'float32',
@@ -135,6 +146,7 @@ export default defineSoundorConfig({
         min: 0,
         max: 1,
         default: 0.35,
+        group: 'echo3',
       },
       feedback: {
         type: 'float32',
@@ -142,14 +154,23 @@ export default defineSoundorConfig({
         min: 0,
         max: 0.92,
         default: 0.48,
+        group: 'global',
       },
-      tone: { type: 'float32', label: 'Tone', min: 0, max: 1, default: 0.55 },
+      tone: {
+        type: 'float32',
+        label: 'Tone',
+        min: 0,
+        max: 1,
+        default: 0.55,
+        group: 'global',
+      },
       motion: {
         type: 'float32',
         label: 'Motion',
         min: 0,
         max: 1,
         default: 0.18,
+        group: 'global',
       },
       spread: {
         type: 'float32',
@@ -157,11 +178,29 @@ export default defineSoundorConfig({
         min: 0,
         max: 1,
         default: 0.75,
+        group: 'global',
       },
-      mix: { type: 'float32', label: 'Mix', min: 0, max: 1, default: 0.6 },
-      sync: { type: 'boolean', label: 'Tempo sync', default: true },
-      hold: { type: 'boolean', label: 'Hold', default: false },
-      bypass: { type: 'boolean', label: 'Bypass', default: false },
+      mix: {
+        type: 'float32',
+        label: 'Mix',
+        min: 0,
+        max: 1,
+        default: 0.6,
+        group: 'global',
+      },
+      sync: {
+        type: 'boolean',
+        label: 'Tempo sync',
+        default: true,
+        group: 'global',
+      },
+      hold: { type: 'boolean', label: 'Hold', default: false, group: 'global' },
+      bypass: {
+        type: 'boolean',
+        label: 'Bypass',
+        default: false,
+        group: 'global',
+      },
     },
   },
 });

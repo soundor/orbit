@@ -16,18 +16,16 @@ import {
 } from '../components/home-sections';
 import { SiteFooter } from '../components/site-footer';
 import { homeLinks, layoutOptions } from '../layout-options';
+import { pageMeta } from '../page-meta';
 import { released, version } from '../release';
 
 export const Route = createFileRoute('/')({
   head: () => ({
-    meta: [
-      { title: 'Soundor Orbit | Free three-voice stereo delay' },
-      {
-        name: 'description',
-        content:
-          'Try Soundor Orbit in your browser. Drag three echoes in time and level, loop them with Hold and audition presets. Download the free VST3 for Linux or Windows.',
-      },
-    ],
+    meta: pageMeta(
+      '/',
+      'Soundor Orbit | Free three-voice stereo delay',
+      'Try Soundor Orbit in your browser. Drag three echoes in time and level, loop them with Hold and audition presets. Download the free VST3 for Linux or Windows.',
+    ),
   }),
   component: Home,
 });

@@ -3,19 +3,21 @@ import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { Card, Cards } from 'fumadocs-ui/components/card';
 import { buttonVariants } from 'fumadocs-ui/components/ui/button';
 import {
-  AudioWaveform,
   BookOpen,
   Code,
   ExternalLink,
   FileAudio,
   GitCompare,
   History,
-  ListMusic,
-  MousePointerClick,
+  Keyboard,
+  Library,
+  Move,
   Play,
   Repeat,
+  Scaling,
   ShieldCheck,
   SlidersHorizontal,
+  SunMoon,
   Timer,
 } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
@@ -57,64 +59,126 @@ function Block({
   );
 }
 
-const features = [
-  {
-    icon: <AudioWaveform />,
-    title: 'An echo map',
-    href: '/docs/controls',
-    text: 'Each repeat is a dot: drag it sideways for timing, up or down for level.',
-  },
-  {
-    icon: <Timer />,
-    title: 'In time or free',
-    href: '/docs/controls#sync-and-free',
-    text: 'Sync ties the echoes to your song’s tempo; Free lets their times move freely.',
-  },
+const performing = [
   {
     icon: <Repeat />,
     title: 'Hold',
-    href: '/docs/controls#hold',
-    text: 'Loop whatever the echoes carry right now, and keep playing over it.',
+    text: 'Loop whatever the echoes carry and keep playing over it. Move a held echo to change its loop’s speed and pitch.',
+    hash: 'hold',
+  },
+  {
+    icon: <Timer />,
+    title: 'Sync and Free',
+    text: 'Sync snaps the echoes to 1/32 notes at your song’s tempo. Free lets you place them anywhere, whatever the tempo.',
+    hash: 'sync-and-free',
   },
   {
     icon: <GitCompare />,
     title: 'Bypass',
-    href: '/docs/controls#bypass',
-    text: 'Compare the dry sound with the effect without losing your settings.',
-  },
-  {
-    icon: <ListMusic />,
-    title: 'Four presets',
-    href: '/docs/presets',
-    text: 'From short tape slaps to long drifting tails, in your DAW’s program list too.',
-  },
-  {
-    icon: <SlidersHorizontal />,
-    title: 'Five knobs',
-    href: '/docs/controls#knobs',
-    text: 'Feedback, Tone, Motion, Spread and Mix shape the tails between the dots.',
+    text: 'Compare with your dry sound. Orbit fades between the two and keeps the echoes running underneath.',
+    hash: 'bypass',
   },
 ];
 
-export function Features() {
+export function Performing() {
+  return (
+    <section aria-labelledby="performing" className="pb-16 sm:pb-24">
+      <h2
+        id="performing"
+        className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl"
+      >
+        Play along with the echoes
+      </h2>
+      <div className="grid gap-6 sm:grid-cols-3 sm:gap-8">
+        {performing.map(({ icon, title, text, hash }) => (
+          <div key={title}>
+            <h3 className="flex items-center gap-2 font-medium">
+              <span aria-hidden className="[&>svg]:size-5">
+                {icon}
+              </span>
+              <Link
+                to="/docs/$/"
+                params={{ _splat: 'controls' }}
+                hash={hash}
+                className="underline decoration-fd-muted-foreground/50 underline-offset-4 hover:decoration-current"
+              >
+                {title}
+              </Link>
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-fd-muted-foreground">
+              {text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const gestures = [
+  {
+    icon: <Move />,
+    title: 'Drag to shape',
+    text: 'Time across, level up and down, from 1/32 of a note to three beats.',
+  },
+  {
+    icon: <Keyboard />,
+    title: 'Use the keyboard',
+    text: 'Tab to an echo, then move it with the arrow keys.',
+  },
+  {
+    icon: <Scaling />,
+    title: 'Resize the editor',
+    text: 'Drag the window’s corner to zoom, from half to twice its size.',
+  },
+];
+
+const knobs = [
+  { name: 'Feedback', text: 'From a single repeat to long tails.' },
+  { name: 'Tone', text: 'Dark to open. Each repeat darkens more.' },
+  { name: 'Motion', text: 'Drift in pitch and timing, as tape does.' },
+  { name: 'Spread', text: 'How far apart the echoes sit in stereo.' },
+  { name: 'Mix', text: 'Your sound against the echoes.' },
+];
+
+export function EchoMap() {
   return (
     <Block
-      id="features"
-      title="Three echoes, in your hands"
-      lead="Every control shapes what you hear between your phrases."
+      id="echo-map"
+      title="Shape it on the echo map"
+      lead="Each echo is a dot: where it sits is when you hear it, and how loud."
     >
-      <Cards className="sm:grid-cols-2 lg:grid-cols-3">
-        {features.map(({ icon, title, href, text }) => (
+      <Cards className="sm:grid-cols-3">
+        {gestures.map(({ icon, title, text }) => (
           <Card
             key={title}
             className={row}
             icon={icon}
             title={title}
-            href={href}
             description={text}
           />
         ))}
       </Cards>
+      <h3 className="mt-10 mb-4 text-sm font-medium text-fd-muted-foreground">
+        Five knobs for the sound of the repeats
+      </h3>
+      <dl className="grid gap-px overflow-hidden rounded-xl border bg-fd-border text-sm sm:grid-cols-5">
+        {knobs.map(({ name, text }) => (
+          <div
+            key={name}
+            className="bg-fd-card p-4 max-sm:grid max-sm:grid-cols-[5.5rem_1fr] max-sm:gap-3"
+          >
+            <dt className="font-medium">{name}</dt>
+            <dd className="text-fd-muted-foreground sm:mt-1">{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <Card
+        className={`mt-3 ${row}`}
+        icon={<SunMoon />}
+        title="Light and dark themes"
+        description="Use the sun and moon switch at the top right of the editor. Orbit remembers your choice."
+      />
     </Block>
   );
 }
@@ -171,14 +235,14 @@ export function Docs() {
           icon={<SlidersHorizontal />}
           title="Controls"
           href="/docs/controls"
-          description="The echo map, the knobs, Hold and Sync."
+          description="The echo map, knobs, Hold and Bypass."
         />
         <Card
           className={row}
           icon={<BookOpen />}
           title="Presets"
           href="/docs/presets"
-          description="The four factory starting points."
+          description="Browse, audition, save and share."
         />
         <Card
           className={row}
@@ -349,16 +413,16 @@ export function MorePlugins() {
 
 const demoPoints = [
   {
-    icon: <MousePointerClick />,
-    text: 'Drag the echoes and turn the knobs as in your DAW',
+    icon: <Library />,
+    text: 'Search by name, see each echo’s time and level, and star your favorites.',
   },
   {
     icon: <FileAudio />,
-    text: 'Play the demo phrase, an audio file or your microphone',
+    text: 'Save your own presets and share them as .orbit files. Import them in the plugin or the demo.',
   },
   {
     icon: <ShieldCheck />,
-    text: 'Nothing is uploaded: your audio stays on your device',
+    text: 'Try the demo phrase, a local file or your microphone. Your audio stays on your device.',
   },
 ];
 
@@ -375,11 +439,13 @@ export function TryIt() {
             id="try-it"
             className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
           >
-            Try it in your browser
+            Audition the factory presets
           </h2>
           <p className="mt-2 text-balance text-fd-muted-foreground">
-            The same Orbit as the plugin, running on this site. No download, no
-            sign-up.
+            Press Play in the demo and select <strong>Drifting space</strong> in
+            the preset browser. You’ll hear it right away. Choose{' '}
+            <strong>Load</strong> to keep it or <strong>Cancel</strong> to
+            return to your sound.
           </p>
           <Link
             to="/demo/"

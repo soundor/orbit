@@ -2,6 +2,13 @@ import {
   oscillator,
   audioFile,
   microphone,
+  piano,
+  guitar,
+  sine,
+  whiteNoise,
+  sweep,
+  impulse,
+  drums,
   type WebAudioInput,
 } from '@soundor/web-runtime/input';
 
@@ -64,4 +71,16 @@ export const demoInput: WebAudioInput = {
   },
 };
 
-export default [demoInput, oscillator(), audioFile(), microphone()];
+export default [
+  demoInput,
+  piano(),
+  guitar(),
+  oscillator(),
+  sine(),
+  whiteNoise(),
+  sweep(),
+  impulse(),
+  drums(),
+  audioFile(),
+  microphone(),
+];

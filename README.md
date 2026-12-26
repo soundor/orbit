@@ -27,7 +27,7 @@ Built with [Soundor](https://soundor.dev).
   pitch and timing, and spread the three echoes across the stereo field.
 - **Hold.** Catch what the echoes carry and loop it while you keep playing
   over it.
-- **Original and Orbit.** Compare your dry sound with the effect, with a short
+- **Bypass.** Compare your dry sound with the effect, with a short
   fade and without changing any settings.
 - **Four presets** as starting points.
 

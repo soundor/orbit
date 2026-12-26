@@ -34,18 +34,31 @@ test('a preset sets the controls, and releases Hold', async ({ page }) => {
   );
 });
 
-test('Original and Orbit compare the dry sound with the effect', async ({
-  page,
-}) => {
-  const original = page.getByRole('radio', { name: 'Original' });
+test('Bypass compares the dry sound with the effect', async ({ page }) => {
+  const bypass = page.getByRole('button', { name: 'Global bypass' });
 
-  await original.click();
-
-  await expect(original).toBeChecked();
+  await bypass.click();
+  await expect(bypass).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Bypassed · original audio')).toBeVisible();
-  await page.getByRole('radio', { name: 'Orbit' }).click();
-  await expect(page.getByRole('radio', { name: 'Orbit' })).toBeChecked();
+
+  await bypass.click();
+  await expect(bypass).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByText('Bypassed · original audio')).toBeHidden();
+});
+
+test('the theme switcher remembers the selected theme', async ({ page }) => {
+  const light = page.getByRole('radio', { name: 'Light theme' });
+  const dark = page.getByRole('radio', { name: 'Dark theme' });
+
+  await expect(dark).toBeChecked();
+  await light.click();
+  await expect(light).toBeChecked();
+
+  await page.reload();
+  await expect(light).toBeChecked();
+
+  await dark.click();
+  await expect(dark).toBeChecked();
 });
 
 test('the guide opens, and Escape closes it', async ({ page }) => {

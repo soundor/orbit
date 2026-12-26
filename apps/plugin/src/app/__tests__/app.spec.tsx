@@ -140,15 +140,15 @@ test('echoes and knobs support keyboard editing; toggles expose their state', as
   expect(parameters.feedback.get()).toBeGreaterThan(0.48);
   await user.keyboard('{Home}');
   expect(parameters.feedback.get()).toBe(Math.fround(0.48));
-  await user.click(screen.getByRole('radio', { name: 'Original' }));
+  const bypass = screen.getByRole('togglebutton', { name: 'Global bypass' });
+  bypass.focus();
+  await user.keyboard('{Enter}');
   expect(parameters.bypass.get()).toBe(true);
-  expect(
-    screen.getByRole('radio', { name: 'Original' }).accessibility.state
-      ?.checked,
-  ).toBe(true);
+  expect(bypass.accessibility.state?.checked).toBe(true);
   const mix = parameters.mix.get();
-  await user.click(screen.getByRole('radio', { name: 'Orbit' }));
+  await user.click(bypass);
   expect(parameters.bypass.get()).toBe(false);
+  expect(bypass.accessibility.state?.checked).toBe(false);
   expect(parameters.mix.get()).toBe(mix);
 });
 

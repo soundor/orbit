@@ -78,8 +78,8 @@ const features = [
   },
   {
     icon: <GitCompare />,
-    title: 'Original or Orbit',
-    href: '/docs/controls#original-and-orbit',
+    title: 'Bypass',
+    href: '/docs/controls#bypass',
     text: 'Compare the dry sound with the effect without losing your settings.',
   },
   {

@@ -1,8 +1,17 @@
 import { ResizeGrip } from '@soundor/components';
-import { useTheme } from '@soundor/components/theme';
+import { ThemeProvider, useTheme } from '@soundor/components/theme';
 import { useViewSize, View } from '@soundor/react';
 
 import { App } from './app';
+import { useThemeName } from './theme';
+
+export function CoveredEditor() {
+  return (
+    <ThemeProvider theme={useThemeName()}>
+      <EditorLayout />
+    </ThemeProvider>
+  );
+}
 
 /**
  * Orbit's editor covers windows of another shape (`fit: 'cover'`): the view
@@ -12,7 +21,7 @@ import { App } from './app';
  * Its resize grip is in the view's corner, outside the safe area: covering
  * the window, that is the window's corner, whatever its shape.
  */
-export function CoveredEditor() {
+function EditorLayout() {
   const { safeArea } = useViewSize();
   const { color } = useTheme();
   return (

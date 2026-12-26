@@ -1,9 +1,8 @@
 import { Image } from '@soundor/react';
 
-// The repository's brand file (assets/brand), which the README and the
-// website show too: the icon and the Soundor Orbit wordmark, for light
-// backgrounds such as the editor's panel.
+import logoOnDark from '../../../../assets/brand/soundor-orbit-logo-on-dark.svg';
 import logo from '../../../../assets/brand/soundor-orbit-logo.svg';
+import { useThemeName } from './theme';
 
 /**
  * The logo's own proportions: its viewBox is 338.1 × 136, with 8 units of
@@ -19,7 +18,7 @@ const OVERLAP = (DRAWING - HEIGHT) / 2;
 export function Logo() {
   return (
     <Image
-      source={logo}
+      source={useThemeName() === 'dark' ? logoOnDark : logo}
       accessibilityRole="header"
       accessibilityLabel="Soundor Orbit"
       style={{

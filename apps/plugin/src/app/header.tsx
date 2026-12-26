@@ -1,11 +1,13 @@
+import { useTheme } from '@soundor/components/theme';
 import { View } from '@soundor/react';
 
-import { CompareControl } from '../controls/compare-control';
+import { BypassToggle } from '../controls/bypass-toggle';
 import { PresetPicker } from '../presets/preset-picker';
 import { Logo } from './logo';
+import { ThemeSwitch } from './theme-switch';
 
-/** The logo, the preset and the Original / Orbit comparison. */
 export function Header() {
+  const { spacing } = useTheme();
   return (
     <View
       style={{
@@ -17,7 +19,16 @@ export function Header() {
     >
       <Logo />
       <PresetPicker />
-      <CompareControl />
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.spaceMd,
+        }}
+      >
+        <ThemeSwitch />
+        <BypassToggle />
+      </View>
     </View>
   );
 }

@@ -3,6 +3,7 @@ import { vst3Runtime } from '@soundor/vst3-runtime';
 import { webRuntime } from '@soundor/web-runtime';
 
 import manifest from './package.json' with { type: 'json' };
+import { PRESET_EXTENSION } from './src/presets/extension';
 
 export default defineSoundorConfig({
   plugin: {
@@ -29,6 +30,7 @@ export default defineSoundorConfig({
     maxHeight: 1200,
   },
   runtimes: [vst3Runtime(), webRuntime({ inputs: './web/inputs.ts' })],
+  userPresets: { extension: PRESET_EXTENSION },
   // Complete factory snapshots also restore Hold and bypass to their defaults.
   presets: [
     {

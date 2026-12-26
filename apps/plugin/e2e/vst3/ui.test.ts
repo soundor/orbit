@@ -81,6 +81,25 @@ test('a preset sets the parameters the processor reads', async () => {
   );
 });
 
+test('the preset browser auditions before committing a preset to the host', async () => {
+  const plugin = await launchPlugin();
+  const open = plugin.getByRole('button', { name: 'Open preset browser' });
+  const warm = plugin.getByRole('option', { name: 'Warm magnetic' });
+  const sync = plugin.parameter('Tempo sync');
+
+  await open.click();
+  await warm.click();
+  await expect(plugin.getByText('Echo 1 · 190 ms')).toBeVisible();
+  await expect(sync).toHaveNormalizedValue(1);
+
+  await plugin.getByRole('button', { name: 'Cancel' }).click();
+  await expect(sync).toHaveNormalizedValue(1);
+  await open.click();
+  await warm.click();
+  await plugin.getByRole('button', { name: 'Load', exact: true }).click();
+  await expect(sync).toHaveNormalizedValue(0);
+});
+
 test('Bypass lets the input through, and the delay keeps running', async () => {
   const plugin = await launchPlugin();
   const bypass = plugin.getByRole('togglebutton', { name: 'Global bypass' });

@@ -1,32 +1,32 @@
 import { textStyle, useTheme } from '@soundor/components/theme';
-import { Text, View, usePresetSelection } from '@soundor/react';
-import { presets } from 'soundor:presets';
+import { Text, View } from '@soundor/react';
 
+import { PresetBrowser } from './browser/browser';
+import {
+  samePreset,
+  stepPreset,
+  usePresetList,
+  useSelectedPreset,
+} from './library';
 import { PresetArrow } from './preset-arrow';
+import { SaveMenu } from './save-menu';
 
-/**
- * The factory preset in use, and arrows to the previous and next ones. After
- * an edit it is marked modified (`*`); settings no preset has are Custom.
- */
+/** The current preset, previous and next shortcuts, and the full library. */
 export function PresetPicker() {
   const theme = useTheme();
-  const catalog = presets
-    .list()
-    .filter((entry) => entry.ref.source === 'factory');
-  const selection = usePresetSelection(presets);
-  const index = catalog.findIndex(
-    (entry) =>
-      selection.selected?.source === 'factory' &&
-      entry.ref.id === selection.selected.id,
+  const { factory } = usePresetList();
+  const selection = useSelectedPreset();
+  const index = factory.findIndex((entry) =>
+    samePreset(entry.ref, selection.ref),
   );
-  const selected = catalog[index];
-  const load = (next: number) => {
-    const count = catalog.length;
-    if (count === 0) return;
-    presets.load(catalog[(next + count) % count]!.ref, {
-      history: true,
-    });
-  };
+  const category =
+    index >= 0
+      ? String(index + 1).padStart(2, '0')
+      : selection.source === 'user'
+        ? 'USER'
+        : selection.ref
+          ? 'MISSING'
+          : 'CUSTOM';
 
   return (
     <View
@@ -36,21 +36,23 @@ export function PresetPicker() {
         gap: theme.spacing.spaceSm,
       }}
     >
-      <PresetArrow
-        direction="previous"
-        // From Custom, back to the last preset.
-        onPress={() => load(index < 0 ? -1 : index - 1)}
-      />
+      <PresetArrow direction="previous" onPress={() => stepPreset(-1)} />
       <View style={{ width: 164, gap: theme.spacing.spaceXxs }}>
         <Text style={textStyle(theme, 'technical')}>
-          PRESET / {index < 0 ? 'CUSTOM' : String(index + 1).padStart(2, '0')}
+          PRESET / {category}
           {selection.modified ? ' *' : ''}
         </Text>
-        <Text style={textStyle(theme, 'title')}>
-          {selected?.name ?? 'Custom'}
+        <Text
+          numberOfLines={1}
+          ellipsizeMode="tail"
+          style={textStyle(theme, 'title')}
+        >
+          {selection.ref ? selection.name : 'Custom'}
         </Text>
       </View>
-      <PresetArrow direction="next" onPress={() => load(index + 1)} />
+      <PresetArrow direction="next" onPress={() => stepPreset(1)} />
+      <SaveMenu />
+      <PresetBrowser />
     </View>
   );
 }

@@ -19,10 +19,16 @@ test('Hold holds, and says how to let sound in again', async ({ page }) => {
 test('a preset sets the controls, and releases Hold', async ({ page }) => {
   await page.getByRole('button', { name: 'Hold' }).click();
 
-  await page.getByRole('button', { name: 'Next preset' }).click();
+  await page
+    .getByRole('button', { name: /^Preset: Dotted satellites, factory/ })
+    .press('Enter');
+  const menu = page.getByRole('menu', { name: 'Presets' });
+  await menu.getByRole('menuitemcheckbox', { name: 'Warm magnetic' }).click();
 
-  // The web host's toolbar lists the presets too: read the plugin's own.
-  await expect(page.getByRole('main').getByText('Warm magnetic')).toBeVisible();
+  await expect(menu).toBeHidden();
+  await expect(
+    page.getByRole('button', { name: 'Preset: Warm magnetic, factory' }),
+  ).toBeVisible();
   await expect(page.getByText('FREE')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Hold' })).toHaveAttribute(
     'aria-pressed',
@@ -94,7 +100,11 @@ test('the settings come back after a reload', async ({ page }) => {
     'true',
   );
   await expect(page.getByRole('main').getByText('Warm magnetic')).toBeVisible();
-  await expect(page.getByText('PRESET / 02 *')).toBeVisible();
+  await expect(
+    page.getByRole('button', {
+      name: 'Preset: Warm magnetic, factory, modified',
+    }),
+  ).toBeVisible();
   await expect(
     page.getByText('Short, dark repeats with a little tape drift.'),
   ).toBeVisible();

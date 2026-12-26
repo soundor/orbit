@@ -16,7 +16,7 @@ const sections = [
   ],
   [
     'Hold and compare',
-    'Use Hold to loop the echoes. Switch between Original and Orbit to compare.',
+    'Use Hold to loop the echoes. Toggle Bypass to compare with the dry sound.',
   ],
 ] as const;
 

@@ -81,12 +81,12 @@ test('a preset sets the parameters the processor reads', async () => {
   );
 });
 
-test('Original lets the input through, and the delay keeps running', async () => {
+test('Bypass lets the input through, and the delay keeps running', async () => {
   const plugin = await launchPlugin();
-  const original = plugin.getByRole('radio', { name: 'Original' });
+  const bypass = plugin.getByRole('togglebutton', { name: 'Global bypass' });
 
-  await original.click();
-  await expect(original).toBeChecked();
+  await bypass.click();
+  await expect(bypass).toBeChecked();
   await expect(plugin.getByText('Bypassed · original audio')).toBeVisible();
   await expect(plugin.parameter('Bypass')).toHaveNormalizedValue(1);
 
@@ -94,7 +94,8 @@ test('Original lets the input through, and the delay keeps running', async () =>
   const dry = await plugin.host.process({ inputs: [[input, input]] });
   expect(dry.outputs[0]![0]).toBeCloseToAudio(input);
 
-  await plugin.getByRole('radio', { name: 'Orbit' }).click();
+  await bypass.click();
+  await expect(bypass).not.toBeChecked();
   await expect(plugin.parameter('Bypass')).toHaveNormalizedValue(0);
 
   // Nothing comes in now: this is what went in while it was bypassed.

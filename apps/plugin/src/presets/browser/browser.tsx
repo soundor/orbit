@@ -47,18 +47,23 @@ import { RenameDialog } from './rename-dialog';
 import { Sidebar } from './sidebar';
 
 /** Every preset, to look through, hear, load and keep in order. */
-export function PresetBrowser() {
-  const [open, setOpen] = useState(false);
+export function PresetBrowser({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const list = useRef<SelectableListHandle<string>>(null);
   const close = () => {
     presets.audition.stop();
-    setOpen(false);
+    onOpenChange(false);
   };
 
   return (
     <Dialog
       open={open}
-      onOpenChange={(next) => (next ? setOpen(true) : close())}
+      onOpenChange={(next) => (next ? onOpenChange(true) : close())}
     >
       <Dialog.Trigger>
         <Button

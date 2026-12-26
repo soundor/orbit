@@ -73,7 +73,13 @@ test('external preset selection drives navigation and survives remounting the ed
   await waitFor(() => expect(screen.getByText('Drifting space')).toBeDefined());
   expect(screen.getByText('Long, moving tails fill the gaps.')).toBeDefined();
   testParameters.set('mix', 0.2);
-  await waitFor(() => expect(screen.getByText('PRESET / 03 *')).toBeDefined());
+  await waitFor(() =>
+    expect(
+      screen.getByRole('button', {
+        name: 'Preset: Drifting space, factory, modified',
+      }),
+    ).toBeDefined(),
+  );
 
   const user = userEvent.setup();
   await user.click(screen.getByRole('button', { name: 'Next preset' }));
@@ -89,6 +95,28 @@ test('external preset selection drives navigation and survives remounting the ed
   expect(
     screen.getByText('A tight, wide double instead of a long tail.'),
   ).toBeDefined();
+});
+
+test('the preset menu marks the loaded preset, loads another, and opens the browser', async () => {
+  await render(<App />);
+  const user = userEvent.setup();
+  await user.click(
+    screen.getByRole('button', { name: 'Preset: Dotted satellites, factory' }),
+  );
+  expect(
+    screen.getByRole('menuitem', { name: 'Dotted satellites' }).accessibility
+      .state?.checked,
+  ).toBe(true);
+  await user.click(screen.getByRole('menuitem', { name: 'Drifting space' }));
+  expect(history.undoLabel()).toBe('Load Drifting space');
+  await user.click(screen.getByRole('button', { name: 'Previous preset' }));
+  await user.click(
+    screen.getByRole('button', { name: 'Preset: Warm magnetic, factory' }),
+  );
+  await user.click(
+    screen.getByRole('menuitem', { name: 'Open preset browser…' }),
+  );
+  expect(screen.getByRole('dialog', { name: 'Presets' })).toBeDefined();
 });
 
 test('a pre-0.22 project restores its parameters, description and matching factory preset', async () => {

@@ -3,36 +3,58 @@
   <img alt="Soundor Orbit" src="assets/brand/soundor-orbit-logo.svg" height="64">
 </picture>
 
-A playable three-voice stereo delay: drag each echo on a map to set its time
-and level, and shape the repeats with feedback, tone, motion, and spread.
-Built with [Soundor](https://soundor.dev).
+A free, open-source stereo delay with three echoes you can play. Drag each one
+on a map to set its time and level, shape the repeats with feedback, tone,
+motion, and spread, and hold them in a loop while you play over it. Built with
+[Soundor](https://soundor.dev).
 
 [Website](https://orbit.soundor.dev) · [Try it in the browser](https://orbit.soundor.dev/demo) · [Download](https://github.com/soundor/orbit/releases/latest)
 
 [![Verify](https://github.com/soundor/orbit/actions/workflows/verify.yml/badge.svg)](https://github.com/soundor/orbit/actions/workflows/verify.yml)
 
-![Soundor Orbit's interface: an echo map with three numbered delay voices above knobs for feedback, tone, motion, spread, and mix, and a Hold button.](preview.webp)
+![Soundor Orbit's interface: an echo map with three numbered echoes and their fading repeats, above knobs for feedback, tone, motion, spread, and mix, and a Hold button, with the preset menu, theme switch, and Bypass in the header.](preview.webp)
 
 ## Features
 
-- **Three delay voices.** Each echo has its own time, from 1/32 of a note to
-  three beats, and its own level, with filtered, saturated feedback for longer
-  tails.
-- **An echo map you can play.** Drag an echo across for time and up or down
-  for level, or Tab to it and use the arrow keys. The map is drawn with
-  WebGL 2, with a Canvas 2D fallback.
-- **Sync or Free.** Sync snaps times to 1/32 notes at the host's tempo; Free
+### Delay
+
+- **Three echoes.** Each has its own time, from 1/32 of a note to three beats,
+  and its own level.
+- **An echo map you can play.** Drag an echo sideways for time and up or down
+  for level, and see how its repeats fade.
+- **Sync or Free.** Sync snaps times to 1/32 notes at your project's tempo; Free
   moves them freely.
-- **Tone, Motion, and Spread.** Darken the repeats, add tape-like drift in
-  pitch and timing, and spread the three echoes across the stereo field.
-- **Hold.** Catch what the echoes carry and loop it while you keep playing
-  over it.
-- **Bypass.** Compare your dry sound with the effect, with a short
-  fade and without changing any settings.
-- **Four presets** as starting points.
 
 The echoes come from a mono sum of the input; your dry signal keeps its stereo
 image. There is no latency compensation or oversampling.
+
+### Shape and perform
+
+- **Feedback and Tone.** Go from a single repeat to long, saturated tails, and
+  from dark repeats to open ones. Each repeat darkens more.
+- **Motion and Spread.** Add tape-like drift in pitch and timing, and spread the
+  three echoes across the stereo field.
+- **Hold.** Catch what the echoes carry and loop it while you keep playing over
+  it.
+- **Bypass.** Compare with your dry sound, with a short fade and without
+  changing any settings.
+
+### Presets
+
+- **Four factory presets.** Starting points from a tight, wide double to long,
+  moving tails.
+- **Your own presets.** Save them, star favorites, and share them as `.orbit`
+  files.
+- **Preset browser.** Search presets, see the time and level of their echoes,
+  and audition them before you load one.
+
+### Interface
+
+- **Light and dark themes.** Orbit remembers your choice.
+- **One scalable layout.** An 800 × 600 editor, scaled as a whole from 50 % to
+  200 %.
+- **Keyboard control.** Move echoes, turn knobs, and browse presets without a
+  mouse.
 
 ## Getting Started
 
@@ -59,13 +81,15 @@ repository's release workflow built it.
 
 ### Try it in the browser
 
-Open [orbit.soundor.dev/demo](https://orbit.soundor.dev/demo) and press
-**Play** to hear a short phrase, then listen for the echoes in the gaps. The
-same interface and audio processing run there as in the VST3.
+Open [orbit.soundor.dev/demo](https://orbit.soundor.dev/demo), press **Play**
+to hear a short phrase, and listen for the echoes in the gaps. The host's
+settings have other sources to try, including a piano, a guitar, a drum loop,
+your own audio file, and your microphone. The same interface and audio
+processing run there as in the VST3.
 
 ## Documentation
 
-The user guide, controls, presets, and keyboard use are at
+The user guide, with every control, presets, and keyboard use, is at
 [orbit.soundor.dev/docs](https://orbit.soundor.dev/docs).
 
 ## Development

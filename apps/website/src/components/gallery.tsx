@@ -246,7 +246,7 @@ export function Gallery() {
         ref={row}
         role="group"
         aria-label="Choose a screenshot"
-        className="mx-auto mt-6 flex max-w-[898px] snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 sm:grid sm:w-[86%] sm:grid-cols-5 sm:items-start sm:gap-3 sm:overflow-visible sm:px-0"
+        className="mx-auto mt-6 flex max-w-[898px] snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 sm:grid sm:w-[86%] sm:grid-cols-4 sm:items-start sm:gap-3 sm:overflow-visible sm:px-0"
       >
         {shots.map((item, i) => (
           <button

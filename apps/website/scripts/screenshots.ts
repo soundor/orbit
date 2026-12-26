@@ -82,25 +82,11 @@ const near =
 // map, with a shot either side.
 const shots: Shot[] = [
   {
-    id: 'presets',
-    title: 'Four presets',
-    alt: 'Orbit with the Drifting space preset: three echoes spread across three beats over long tails.',
-    setup: async (page) => {
-      await page.getByRole('button', { name: 'Next preset' }).click();
-      await page.getByRole('button', { name: 'Next preset' }).click();
-    },
-  },
-  {
     id: 'hold',
     title: 'Hold',
     alt: 'Hold pressed, looping what the echoes carry, with the hint to release it to let sound in.',
     setup: (page) => page.getByRole('button', { name: 'Hold' }).click(),
     detail: near('Hold', 'button', 380),
-  },
-  {
-    id: 'map',
-    title: 'Echo map',
-    alt: 'Soundor Orbit with the Dotted satellites preset: three echoes on the echo map, the knobs under it, and Hold.',
   },
   {
     id: 'shape',
@@ -113,14 +99,26 @@ const shots: Shot[] = [
     },
   },
   {
-    id: 'guide',
-    title: 'Built-in guide',
-    alt: 'The guide open over the echo map: how to shape the echoes, adjust the knobs, use the keyboard, and hold and compare.',
+    id: 'map',
+    title: 'Echo map',
+    alt: 'Soundor Orbit with the Dotted satellites preset: three echoes on the echo map, the knobs under it, and Hold.',
+  },
+  {
+    id: 'presets',
+    title: 'Preset browser',
+    alt: 'The preset browser auditioning Drifting space, with the time and level of its three echoes, while Dotted satellites stays loaded.',
     setup: async (page) => {
-      await page.getByRole('button', { name: 'How to use Orbit' }).click();
-      await page.waitForTimeout(400);
+      await page.getByRole('button', { name: 'Open preset browser' }).click();
+      await page
+        .getByRole('option', { name: 'Drifting space', exact: true })
+        .click();
     },
-    detail: near('Close guide', 'button', 360),
+    detail: async (_, editor) =>
+      around(
+        editor,
+        { x: editor.width / 2, y: editor.height / 2 },
+        editor.height,
+      ),
   },
 ];
 

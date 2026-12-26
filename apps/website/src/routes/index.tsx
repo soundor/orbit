@@ -1,22 +1,36 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
-import { ArrowRight, AudioWaveform } from 'lucide-react';
 
 import { Downloads } from '../components/downloads';
+import { EchoTails } from '../components/echo-tails';
 import { Gallery } from '../components/gallery';
 import { HeroActions } from '../components/hero-actions';
+import { HeroEchoes } from '../components/hero-echoes';
 import {
   Docs,
-  Features,
+  EchoMap,
   MorePlugins,
+  Performing,
   Questions,
   TryIt,
 } from '../components/home-sections';
 import { SiteFooter } from '../components/site-footer';
-import { homeLinks, layoutOptions, soundor } from '../layout-options';
+import { homeLinks, layoutOptions } from '../layout-options';
 import { released, version } from '../release';
 
-export const Route = createFileRoute('/')({ component: Home });
+export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [
+      { title: 'Soundor Orbit | Free three-voice stereo delay' },
+      {
+        name: 'description',
+        content:
+          'Try Soundor Orbit in your browser. Drag three echoes in time and level, loop them with Hold and audition presets. Download the free VST3 for Linux or Windows.',
+      },
+    ],
+  }),
+  component: Home,
+});
 
 function Home() {
   return (
@@ -28,29 +42,21 @@ function Home() {
             aria-hidden
             className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] [background-image:linear-gradient(to_right,var(--color-fd-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-fd-border)_1px,transparent_1px)] [background-size:48px_48px] opacity-60 [mask-image:radial-gradient(ellipse_60%_55%_at_50%_0%,black,transparent)]"
           />
+          <HeroEchoes />
+          <HeroEchoes right />
           <section
             aria-labelledby="hero-heading"
-            className="mx-auto flex max-w-6xl flex-col items-center px-6 pt-14 pb-10 text-center sm:pt-28 sm:pb-14"
+            className="mx-auto flex max-w-2xl flex-col items-center px-4 py-10 text-center sm:pt-16 sm:pb-12"
           >
-            <a
-              href={`${soundor}/`}
-              className="mb-6 inline-flex items-center gap-2 rounded-full border bg-fd-card/80 px-3 py-1 text-xs text-fd-muted-foreground backdrop-blur transition-colors hover:text-fd-foreground"
-            >
-              <AudioWaveform aria-hidden className="size-3.5 text-fd-primary" />
-              Built with Soundor · VST3 and the web
-              <ArrowRight aria-hidden className="size-3" />
-            </a>
             <h1
               id="hero-heading"
-              className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl"
+              className="text-[clamp(2.5rem,12vw,3rem)] leading-none font-semibold tracking-[-0.055em] sm:text-7xl"
             >
-              Soundor Orbit, a{' '}
-              <span className="whitespace-nowrap">three-voice</span> stereo
-              delay
+              Soundor Orbit
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-balance text-fd-muted-foreground">
-              Drag three echoes in time and level, hold them in a loop, and hear
-              them answer in the gaps. Free for Linux and Windows.
+            <p className="mt-4 max-w-xl text-lg text-balance text-fd-muted-foreground sm:text-xl">
+              A free stereo delay with three echoes you drag into place, tempo
+              sync, and Hold to loop them while you play.
             </p>
             <HeroActions />
           </section>
@@ -65,6 +71,8 @@ function Home() {
         </section>
         <div className="mx-auto max-w-6xl px-6">
           <div className="mx-auto max-w-[960px]">
+            <EchoTails />
+            <Performing />
             <TryIt />
           </div>
           <section
@@ -72,22 +80,19 @@ function Home() {
             aria-labelledby="download-heading"
             className="mx-auto max-w-3xl scroll-mt-20 pb-16 text-center sm:pb-24"
           >
-            <p className="mb-2 font-mono text-xs tracking-wider text-fd-primary uppercase">
-              Download
-            </p>
             <h2
               id="download-heading"
               className="text-2xl font-semibold tracking-tight sm:text-3xl"
             >
-              {released ? `Soundor Orbit ${version}` : 'Soundor Orbit'}
+              Download Soundor Orbit{released && ` ${version}`}
             </h2>
             <p className="mt-2 mb-8 text-fd-muted-foreground">
-              A VST3 plugin for any DAW that loads VST3 effects.
+              VST3 for 64-bit Linux and Windows.
             </p>
             <Downloads centered />
           </section>
           <div className="mx-auto max-w-[960px]">
-            <Features />
+            <EchoMap />
             <Questions />
             <Docs />
             <MorePlugins />

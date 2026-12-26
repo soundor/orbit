@@ -9,7 +9,6 @@ import {
 import { history } from 'soundor:history';
 import { parameters } from 'soundor:parameters';
 import { presets } from 'soundor:presets';
-import { state } from 'soundor:state';
 import { expect, test } from 'vitest';
 
 import { App } from '../app';
@@ -31,7 +30,7 @@ test('presets set the real parameters, release Hold, and survive host automation
   ).toBe(Math.fround(0.7));
 });
 
-test('preset loading is one undoable edit including Hold, selection and description', async () => {
+test('preset loading is one undoable edit including Hold and selection', async () => {
   await render(<App />);
   const user = userEvent.setup();
   await user.click(screen.getByRole('togglebutton', { name: 'Hold' }));
@@ -43,9 +42,6 @@ test('preset loading is one undoable edit including Hold, selection and descript
     modified: false,
     missing: false,
   });
-  expect(state.presetDescription.get()).toBe(
-    'Short, dark repeats with a little tape drift.',
-  );
 
   history.undo();
   await waitFor(() =>
@@ -53,25 +49,18 @@ test('preset loading is one undoable edit including Hold, selection and descript
   );
   expect(parameters.hold.get()).toBe(true);
   expect(parameters.time1.get()).toBe(0.75);
-  expect(state.presetDescription.get()).toBe(
-    'Listen for the repeats between phrases.',
-  );
   expect(history.undoLabel()).toBe('Change Hold');
 
   history.redo();
   await waitFor(() => expect(screen.getByText('Warm magnetic')).toBeDefined());
   expect(parameters.hold.get()).toBe(false);
   expect(parameters.time1.get()).toBe(Math.fround(0.38));
-  expect(state.presetDescription.get()).toBe(
-    'Short, dark repeats with a little tape drift.',
-  );
 });
 
 test('external preset selection drives navigation and survives remounting the editor', async () => {
   const app = await render(<App />);
   presets.load({ source: 'factory', id: 'drifting-space' });
   await waitFor(() => expect(screen.getByText('Drifting space')).toBeDefined());
-  expect(screen.getByText('Long, moving tails fill the gaps.')).toBeDefined();
   testParameters.set('mix', 0.2);
   await waitFor(() =>
     expect(
@@ -92,9 +81,6 @@ test('external preset selection drives navigation and survives remounting the ed
   await app.unmount();
   await render(<App />);
   expect(screen.getByText('Close conversation')).toBeDefined();
-  expect(
-    screen.getByText('A tight, wide double instead of a long tail.'),
-  ).toBeDefined();
 });
 
 test('the preset menu marks the loaded preset, loads another, and opens the browser', async () => {
@@ -119,7 +105,7 @@ test('the preset menu marks the loaded preset, loads another, and opens the brow
   expect(screen.getByRole('dialog', { name: 'Presets' })).toBeDefined();
 });
 
-test('a pre-0.22 project restores its parameters, description and matching factory preset', async () => {
+test('a pre-0.22 project restores its parameters and matching factory preset', async () => {
   const report = testState.restore({
     version: 1,
     parameters: {
@@ -145,14 +131,13 @@ test('a pre-0.22 project restores its parameters, description and matching facto
   expect(report).toMatchObject({
     savedVersion: 1,
     currentVersion: 1,
-    ignored: [],
+    ignored: ['state.presetDescription'],
   });
   await render(<App />);
   expect(parameters.time1.get()).toBe(Math.fround(0.38));
   expect(parameters.sync.get()).toBe(false);
-  expect(screen.getByText('Warm magnetic')).toBeDefined();
   expect(
-    screen.getByText('Short, dark repeats with a little tape drift.'),
+    screen.getByRole('button', { name: 'Preset: Warm magnetic, factory' }),
   ).toBeDefined();
 });
 

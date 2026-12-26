@@ -54,9 +54,6 @@ export default defineSoundorConfig({
         mix: 0.6,
         sync: false,
       },
-      state: {
-        presetDescription: 'Short, dark repeats with a little tape drift.',
-      },
     },
     {
       id: 'drifting-space',
@@ -74,9 +71,6 @@ export default defineSoundorConfig({
         spread: 1,
         mix: 0.8,
         sync: true,
-      },
-      state: {
-        presetDescription: 'Long, moving tails fill the gaps.',
       },
     },
     {
@@ -96,19 +90,9 @@ export default defineSoundorConfig({
         mix: 0.6,
         sync: false,
       },
-      state: {
-        presetDescription: 'A tight, wide double instead of a long tail.',
-      },
     },
   ],
   schema: {
-    state: {
-      presetDescription: {
-        type: 'string',
-        default: 'Listen for the repeats between phrases.',
-        preset: true,
-      },
-    },
     parameters: {
       time1: {
         type: 'float32',

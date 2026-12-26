@@ -2,17 +2,15 @@ import { createFileRoute } from '@tanstack/react-router';
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
 
 import { homeLinks, layoutOptions } from '../layout-options';
+import { pageMeta } from '../page-meta';
 
 export const Route = createFileRoute('/demo')({
   head: () => ({
-    meta: [
-      { title: 'Demo | Soundor Orbit' },
-      {
-        name: 'description',
-        content:
-          'Soundor Orbit, playable in your browser: drag the echoes, pick presets, play the demo phrase or your own audio.',
-      },
-    ],
+    meta: pageMeta(
+      '/demo',
+      'Demo | Soundor Orbit',
+      'Soundor Orbit, playable in your browser: drag the echoes, pick presets, play the demo phrase or your own audio.',
+    ),
   }),
   component: Demo,
 });

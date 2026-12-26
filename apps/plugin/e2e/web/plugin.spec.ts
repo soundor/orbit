@@ -107,7 +107,7 @@ test('the settings come back after a reload', async ({ page }) => {
   ).toBeVisible();
   await expect(
     page.getByText('Short, dark repeats with a little tape drift.'),
-  ).toBeVisible();
+  ).toHaveCount(0);
 });
 
 test('Play starts the transport', async ({ page }) => {

@@ -92,7 +92,7 @@ export function PresetDetails({
 
 function Summary({ preset, edited }: { preset: Preset; edited: boolean }) {
   const theme = useTheme();
-  const { parameters, state } = presets.read(preset.ref);
+  const { parameters } = presets.read(preset.ref);
   const kind =
     preset.ref.source === 'factory' ? 'Factory preset' : 'User preset';
   return (
@@ -108,11 +108,6 @@ function Summary({ preset, edited }: { preset: Preset; edited: boolean }) {
         <Text style={textStyle(theme, 'caption')}>{kind}</Text>
       </View>
       <EchoPreview values={parameters} />
-      {preset.ref.source === 'factory' && (
-        <Text style={textStyle(theme, 'caption')}>
-          {state.presetDescription}
-        </Text>
-      )}
       {edited && (
         <Text style={textStyle(theme, 'caption', theme.color.warning)}>
           You have unsaved changes. This preview shows the saved settings.

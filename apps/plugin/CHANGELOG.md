@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.0](https://github.com/soundor/orbit/compare/v0.1.5...v0.2.0) (2026-12-26)
+
+
+### Features
+
+* **plugin:** add a preset browser and save menu ([a11015c](https://github.com/soundor/orbit/commit/a11015c8635aad1145fc227f3b98b6f7deabe164))
+* **plugin:** add a Prism-style preset picker ([81471f8](https://github.com/soundor/orbit/commit/81471f81891313e8e876c3e640a7f2173f2f56ae))
+* **plugin:** add bypass and theme controls to the header ([627eda2](https://github.com/soundor/orbit/commit/627eda2efbd608023c316da370d4f051ba1deb6b))
+* **plugin:** group VST3 parameters ([cf64041](https://github.com/soundor/orbit/commit/cf64041bd964ef5afc67e21fea35afd658710d8c))
+
+
+### Bug Fixes
+
+* **deps:** upgrade Orbit to Soundor 0.26 ([2da1fe9](https://github.com/soundor/orbit/commit/2da1fe96ae967069e1825656e51dc75b43e605af))
+* **deps:** upgrade Orbit to Soundor 0.26.2 ([e357d1e](https://github.com/soundor/orbit/commit/e357d1eff7eaade9c33d10a5237234777e1d326e))
+* **plugin:** remove preset descriptions ([3be0b8c](https://github.com/soundor/orbit/commit/3be0b8ce86b1a50088dd11e580469a24ca4b1535))
+
 ## [0.1.5](https://github.com/soundor/orbit/compare/v0.1.4...v0.1.5) (2026-12-05)
 
 
